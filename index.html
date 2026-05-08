@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENGLISH II QUIZ</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:#07070f;
+  --surface:#0f0f1e;
+  --card:#16162a;
+  --border:#252540;
+  --accent:#e8ff47;
+  --pink:#ff4c8b;
+  --cyan:#47d4ff;
+  --text:#eeeeff;
+  --muted:#5a5a8a;
+  --green:#3dffb0;
+  --red:#ff4c4c;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  position:relative;
+}
+
+/* Ambient background blobs */
+body::before,body::after{
+  content:'';
+  position:fixed;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:0.12;
+  pointer-events:none;
+  z-index:0;
+}
+body::before{
+  width:600px;height:600px;
+  background:var(--pink);
+  top:-200px;left:-200px;
+  animation:drift 12s ease-in-out infinite alternate;
+}
+body::after{
+  width:500px;height:500px;
+  background:var(--cyan);
+  bottom:-150px;right:-150px;
+  animation:drift 15s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift{
+  from{transform:translate(0,0);}
+  to{transform:translate(60px,40px);}
+}
+
+.container{
+  position:relative;
+  z-index:1;
+  width:660px;
+  max-width:95vw;
+  max-height:95vh;
+  overflow-y:auto;
+  scrollbar-width:none;
+}
+.container::-webkit-scrollbar{display:none;}
+
+/* ===== PANELS ===== */
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:44px 40px;
+  text-align:center;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.03), 0 40px 80px rgba(0,0,0,0.6);
+  animation:fadeUp 0.4s ease both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.hidden{display:none!important;}
+
+/* ===== LOGO / TITLE ===== */
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:72px;
+  line-height:1;
+  letter-spacing:2px;
+  background:linear-gradient(135deg, var(--accent) 0%, var(--cyan) 60%, var(--pink) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:8px;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:14px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:36px;
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary{
+  display:inline-block;
+  padding:16px 48px;
+  background:var(--accent);
+  color:#07070f;
+  border:none;
+  border-radius:100px;
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:transform 0.2s, box-shadow 0.2s;
+  box-shadow:0 0 30px rgba(232,255,71,0.3);
+}
+.btn-primary:hover{
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:0 0 50px rgba(232,255,71,0.5);
+}
+
+.btn-answer{
+  display:block;
+  width:100%;
+  padding:14px 20px;
+  margin-bottom:10px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  font-weight:500;
+  text-align:left;
+  cursor:pointer;
+  transition:all 0.18s;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.btn-answer:hover{
+  background:var(--card);
+  border-color:var(--accent);
+  transform:translateX(4px);
+}
+.btn-answer .letter{
+  width:32px;height:32px;
+  border-radius:8px;
+  background:var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;
+  flex-shrink:0;
+  transition:background 0.18s;
+}
+.btn-answer:hover .letter{background:var(--accent);color:#07070f;}
+
+.btn-genre{
+  display:inline-block;
+  padding:12px 22px;
+  margin:6px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:100px;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-genre:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* ===== INPUT ===== */
+input{
+  width:100%;
+  padding:16px 20px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:18px;
+  text-align:center;
+  outline:none;
+  transition:border-color 0.2s, box-shadow 0.2s;
+  margin-bottom:20px;
+}
+input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(232,255,71,0.1);
+}
+input::placeholder{color:var(--muted);}
+
+/* ===== PROGRESS BAR ===== */
+.progress-wrap{
+  height:4px;
+  background:var(--border);
+  border-radius:99px;
+  margin-bottom:24px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg, var(--accent), var(--cyan));
+  width:0%;
+  transition:width 0.4s ease;
+  border-radius:99px;
+}
+
+/* ===== HUD ===== */
+.hud{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+.lives{font-size:22px;letter-spacing:4px;}
+.timer-box{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;
+  color:var(--accent);
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:4px 16px;
+  min-width:60px;
+  text-align:center;
+  transition:color 0.3s;
+}
+.timer-box.urgent{color:var(--pink);animation:pulse 0.5s infinite alternate;}
+@keyframes pulse{from{opacity:1;}to{opacity:0.5;};}
+.combo-box{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;
+  color:var(--cyan);
+  letter-spacing:1px;
+  min-height:24px;
+}
+
+/* ===== QUESTION ===== */
+.topic-label{
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.question-text{
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:24px;
+  line-height:1.4;
+}
+
+/* ===== FEEDBACK OVERLAY ===== */
+.feedback{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.15s;
+}
+.feedback.show{opacity:1;}
+.feedback-inner{
+  padding:20px 40px;
+  border-radius:20px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:42px;
+  letter-spacing:2px;
+  transform:scale(0.8);
+  transition:transform 0.2s;
+}
+.feedback.show .feedback-inner{transform:scale(1);}
+.feedback-correct .feedback-inner{
+  background:rgba(61,255,176,0.15);
+  border:2px solid var(--green);
+  color:var(--green);
+  backdrop-filter:blur(12px);
+}
+.feedback-wrong .feedback-inner{
+  background:rgba(255,76,76,0.15);
+  border:2px solid var(--red);
+  color:var(--red);
+  backdrop-filter:blur(12px);
+}
+
+/* ===== FINAL SCREEN ===== */
+.score-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:96px;
+  line-height:1;
+  background:linear-gradient(135deg,var(--accent),var(--cyan));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.rank-badge{
+  display:inline-block;
+  padding:10px 28px;
+  border-radius:100px;
+  border:2px solid var(--accent);
+  color:var(--accent);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:24px;
+  letter-spacing:2px;
+  margin:16px 0 28px;
+}
+.stats-row{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  margin-bottom:28px;
+}
+.stat-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px 28px;
+  flex:1;
+}
+.stat-card .val{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:36px;
+  color:var(--accent);
+}
+.stat-card .lbl{
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* ===== RANKING ===== */
+.ranking-list{
+  list-style:none;
+  text-align:left;
+  margin-bottom:28px;
+}
+.ranking-list li{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 16px;
+  border-radius:10px;
+  font-size:14px;
+  transition:background 0.15s;
+}
+.ranking-list li:hover{background:var(--surface);}
+.ranking-list li .pos{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:20px;
+  color:var(--muted);
+  width:24px;
+  text-align:center;
+}
+.ranking-list li:nth-child(1) .pos{color:gold;}
+.ranking-list li:nth-child(2) .pos{color:silver;}
+.ranking-list li:nth-child(3) .pos{color:#cd7f32;}
+.ranking-list li .rname{flex:1;font-weight:700;}
+.ranking-list li .rpts{color:var(--accent);font-weight:700;}
+.ranking-list li .rtime{color:var(--muted);font-size:12px;}
+
+h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+/* ===== GENRE SCREEN ===== */
+.genre-panel h2{margin-bottom:6px;}
+.genre-subtitle{color:var(--muted);font-size:13px;margin-bottom:24px;}
+
+/* shake */
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(8px);}
+  60%{transform:translateX(-5px);}
+  80%{transform:translateX(5px);}
+}
+.shake{animation:shake 0.35s ease;}
+
+</style>
+</head>
+<body>
+
+<!-- FEEDBACK OVERLAYS -->
+<div class="feedback feedback-correct" id="feedCorrect">
+  <div class="feedback-inner">🔥 CORRECT!</div>
+</div>
+<div class="feedback feedback-wrong" id="feedWrong">
+  <div class="feedback-inner">💀 WRONG!</div>
+</div>
+
+<div class="container">
+
+  <!-- ENTRY -->
+  <div class="panel" id="pEntrada">
+    <div class="logo">ENGLISH II</div>
+    <div class="subtitle">Vocabulary Quiz Challenge</div>
+    <button class="btn-primary" onclick="goAlias()">START QUIZ</button>
+  </div>
+
+  <!-- NAME -->
+  <div class="panel hidden" id="pAlias">
+    <h2>ENTER YOUR NAME</h2>
+    <input id="inputNombre" placeholder="Your name..." maxlength="20">
+    <button class="btn-primary" onclick="goGeneros()">LET'S GO →</button>
+  </div>
+
+  <!-- GENRE SELECT -->
+  <div class="panel genre-panel hidden" id="pGeneros">
+    <h2>CHOOSE A TOPIC</h2>
+    <p class="genre-subtitle" id="generoInfo"></p>
+    <div id="botonesGeneros"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="panel hidden" id="pQuiz">
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="hud">
+      <div class="lives" id="vidasDiv"></div>
+      <div class="combo-box" id="comboDiv"></div>
+      <div class="timer-box" id="timerDiv">5</div>
+    </div>
+    <div class="topic-label" id="topicLabel"></div>
+    <div class="question-text" id="questionText"></div>
+    <div id="answersDiv"></div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="panel hidden" id="pFinal">
+    <div class="subtitle">QUIZ COMPLETE</div>
+    <div class="score-big" id="scoreBig"></div>
+    <div class="rank-badge" id="rankBadge"></div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="val" id="statPts"></div><div class="lbl">Points</div></div>
+      <div class="stat-card"><div class="val" id="statTime"></div><div class="lbl">Seconds</div></div>
+    </div>
+    <h2>🏆 RANKING</h2>
+    <ul class="ranking-list" id="rankingList"></ul>
+    <button class="btn-primary" onclick="location.reload()">PLAY AGAIN</button>
+  </div>
+
+</div>
+
+<audio id="sndOk" src="https://assets.mixkit.co/sfx/preview/mixkit-game-level-completed-2059.mp3"></audio>
+<audio id="sndBad" src="https://assets.mixkit.co/sfx/preview/mixkit-player-losing-or-failing-2042.mp3"></audio>
+
+<script>
+// ===== QUESTION BANK (keys fixed with quotes) =====
+const banco = {
+  "bodyㅤparts": [
+  {p:"What do you use to see?",         op:["Eyes","Hands","Feet","Ears"],        c:0},
+  {p:"What do you use to hear?",        op:["Eyes","Nose","Ears","Mouth"],        c:2},
+  {p:"You walk with your...",           op:["Hands","Head","Eyes","Feet"],        c:3},
+  {p:"You smell with your...",          op:["Nose","Eyes","Hands","Legs"],        c:0},
+  {p:"You eat with your...",            op:["Feet","Hair","Eyes","Mouth"],        c:3},
+  {p:"What is on top of your body?",    op:["Arm","Foot","Head","Hand"],          c:2},
+  {p:"You clap with your...",           op:["Legs","Hands","Hair","Eyes"],        c:1},
+  {p:"You think with your...",          op:["Brain","Nose","Arm","Foot"],         c:0},
+  {p:"You kick with your...",           op:["Eyes","Hands","Feet","Nose"],        c:2},
+  {p:"You wear shoes on your...",       op:["Head","Feet","Hands","Ears"],        c:1},
+  {p:"You touch with your...",          op:["Teeth","Eyes","Hair","Hands"],       c:3},
+  {p:"You chew with your...",           op:["Teeth","Eyes","Feet","Arms"],        c:0},
+  {p:"You wave with your...",           op:["Legs","Eyes","Mouth","Hands"],       c:3},
+  {p:"You run with your...",            op:["Feet","Nose","Hair","Ears"],         c:0},
+  {p:"You wear glasses on your...",     op:["Legs","Hands","Eyes","Feet"],        c:2},
+  {p:"You smell flowers with your...",  op:["Hair","Arm","Foot","Nose"],          c:3},
+  {p:"You listen with your...",         op:["Ears","Eyes","Hands","Feet"],        c:0},
+  {p:"You bite with your...",           op:["Hair","Legs","Eyes","Teeth"],        c:3},
+  {p:"You nod with your...",            op:["Head","Foot","Arm","Hand"],          c:0},
+  {p:"You hold things with your...",    op:["Eyes","Hands","Nose","Feet"],        c:1}
+],
+
+"countablevandㅤuncountable": [
+  {p:"Which is countable?",             op:["Apple","Water","Milk","Rice"],       c:0},
+  {p:"Which is uncountable?",           op:["Egg","Orange","Banana","Bread"],     c:3},
+  {p:"We say 'many'...",                op:["Milk","Water","Books","Rice"],       c:2},
+  {p:"We say 'much'...",                op:["Apples","Pens","Cars","Juice"],      c:3},
+  {p:"Which is countable?",             op:["Chair","Sugar","Coffee","Tea"],      c:0},
+  {p:"Which is uncountable?",           op:["Dog","Cat","Rice","Book"],           c:2},
+  {p:"We can count...",                 op:["Milk","Water","Juice","Bananas"],    c:3},
+  {p:"Which uses 'many'?",              op:["Cars","Water","Milk","Sugar"],       c:0},
+  {p:"Which uses 'much'?",              op:["Books","Pens","Eggs","Rice"],        c:3},
+  {p:"Which is countable?",             op:["Coffee","Bread","Milk","Table"],     c:3},
+  {p:"Which is uncountable?",           op:["Juice","Apple","Egg","Chair"],       c:0},
+  {p:"One, two, three...",              op:["Water","Milk","Rice","Pens"],        c:3},
+  {p:"A bottle of...",                  op:["Books","Apples","Water","Chairs"],   c:2},
+  {p:"A cup of...",                     op:["Coffee","Pens","Cars","Tables"],     c:0},
+  {p:"Many...",                         op:["Students","Milk","Bread","Rice"],    c:0},
+  {p:"Much...",                         op:["Eggs","Cars","Books","Sugar"],       c:3},
+  {p:"Which is countable?",             op:["Tea","Milk","Rice","Orange"],        c:3},
+  {p:"Which is uncountable?",           op:["Dog","Chair","Apple","Bread"],       c:3},
+  {p:"A little...",                     op:["Books","Cars","Pens","Water"],       c:3},
+  {p:"A few...",                        op:["Rice","Milk","Bread","Eggs"],        c:3}
+],
+
+"food": [
+  {p:"What do you drink?",              op:["Water","Bread","Rice","Chicken"],    c:0},
+  {p:"What is a fruit?",                op:["Rice","Bread","Fish","Apple"],       c:3},
+  {p:"What is a vegetable?",            op:["Cake","Chicken","Carrot","Pizza"],   c:2},
+  {p:"What do chickens give?",          op:["Eggs","Rice","Milk","Bread"],        c:0},
+  {p:"White drink that comes from cows?",op:["Juice","Tea","Milk","Coffee"],      c:2},
+  {p:"What do you eat for breakfast?",  op:["Shoes","Books","Phones","Eggs"],     c:3},
+  {p:"What is fast food?",              op:["Burger","Rice","Apple","Salad"],     c:0},
+  {p:"What is sweet?",                  op:["Rice","Bread","Fish","Cake"],        c:3},
+  {p:"What do bees make?",              op:["Soup","Milk","Honey","Rice"],        c:2},
+  {p:"What is cold and sweet?",         op:["Chicken","Rice","Soup","Ice cream"], c:3},
+  {p:"What do you use in sandwiches?",  op:["Rice","Soup","Tea","Bread"],         c:3},
+  {p:"What is a yellow fruit?",         op:["Banana","Apple","Grape","Orange"],   c:0},
+  {p:"What do you drink in the morning?",op:["Coffee","Rice","Chicken","Fish"],   c:0},
+  {p:"What is healthy?",                op:["Candy","Burger","Fries","Salad"],    c:3},
+  {p:"What food is Italian?",           op:["Rice","Soup","Chicken","Pizza"],     c:3},
+  {p:"What is spicy?",                  op:["Ice cream","Milk","Cake","Hot sauce"],c:3},
+  {p:"What is seafood?",                op:["Bread","Rice","Apple","Fish"],       c:3},
+  {p:"What is a dessert?",              op:["Cake","Soup","Rice","Chicken"],      c:0},
+  {p:"What do cows produce?",           op:["Milk","Juice","Tea","Coffee"],       c:0},
+  {p:"What is an orange vegetable?",    op:["Apple","Rice","Bread","Carrot"],     c:3}
+],
+
+"householdㅤchores": [
+  {p:"Where do you cook?",              op:["Kitchen","Bedroom","Garage","Garden"],        c:0},
+  {p:"Where do you sleep?",             op:["Kitchen","Bathroom","Garage","Bedroom"],       c:3},
+  {p:"Where do you take a shower?",     op:["Garden","Dining room","Kitchen","Bathroom"],   c:3},
+  {p:"Where do you watch TV?",          op:["Living room","Garage","Kitchen","Bathroom"],   c:0},
+  {p:"Where do you park a car?",        op:["Kitchen","Bedroom","Bathroom","Garage"],       c:3},
+  {p:"What do you use to clean?",       op:["Broom","Book","Phone","Pen"],                  c:0},
+  {p:"What room has a bed?",            op:["Kitchen","Garage","Garden","Bedroom"],         c:3},
+  {p:"Where do you eat dinner?",        op:["Bathroom","Garage","Garden","Dining room"],    c:3},
+  {p:"What do you use to cook?",        op:["Book","Pillow","Phone","Pan"],                 c:3},
+  {p:"What washes clothes?",            op:["Washing machine","Television","Laptop","Microwave"],c:0},
+  {p:"Where do you brush your teeth?",  op:["Bathroom","Garage","Kitchen","Garden"],        c:0},
+  {p:"What do you use to mop the floor?",op:["Book","Pen","Phone","Mop"],                   c:3},
+  {p:"What room has a sofa?",           op:["Bathroom","Garage","Kitchen","Living room"],   c:3},
+  {p:"What do you use to cook rice?",   op:["Pot","Pillow","Book","Phone"],                 c:0},
+  {p:"Where do you keep food cold?",    op:["Closet","Garage","Desk","Refrigerator"],       c:3},
+  {p:"What do you use to cut vegetables?",op:["Knife","Book","Phone","Pillow"],             c:0},
+  {p:"What room has a toilet?",         op:["Bathroom","Kitchen","Garage","Bedroom"],       c:0},
+  {p:"Where do you wash dishes?",       op:["Bedroom","Garage","Garden","Kitchen"],         c:3},
+  {p:"What do you use to sweep?",       op:["Laptop","Book","Phone","Broom"],               c:3},
+  {p:"Where do you relax?",             op:["Living room","Garage","Kitchen","Bathroom"],   c:0}
+]
+};
+
+// ===== STATE =====
+let preguntas = [];
+let idx = 0;
+let vidas = 3;
+let puntos = 0;
+let combo = 0;
+let timerInterval;
+let generoActual = "";
+let generosRestantes = [];
+let tiempoInicio = null;
+let respondidas = 0;
+const TOTAL_PREGUNTAS = 20;
+let bloqueado = false;
+
+let rankingData = [];
+try { rankingData = JSON.parse(localStorage.getItem("rankingEnglishV2")) || []; } catch(e){ rankingData=[]; }
+
+// ===== NAVIGATION =====
+const panels = ["pEntrada","pAlias","pGeneros","pQuiz","pFinal"];
+function show(id){ panels.forEach(p => document.getElementById(p).classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); }
+
+function goAlias(){ show("pAlias"); setTimeout(()=>document.getElementById("inputNombre").focus(),100); }
+
+function goGeneros(){
+  generosRestantes = Object.keys(banco);
+  show("pGeneros");
+  renderGeneros();
+}
+
+function renderGeneros(){
+  const cont = document.getElementById("botonesGeneros");
+  const info = document.getElementById("generoInfo");
+  const restantes = generosRestantes.length;
+  info.textContent = restantes + " topic" + (restantes!==1?"s":"") + " remaining — pick one to play";
+  cont.innerHTML = "";
+  generosRestantes.forEach(g => {
+    const b = document.createElement("button");
+    b.className = "btn-genre";
+    b.textContent = g.toUpperCase();
+    b.onclick = () => elegirGenero(g);
+    cont.appendChild(b);
+  });
+}
+
+// ===== GENRE =====
+function elegirGenero(g){
+  generoActual = g;
+  preguntas = [...banco[g]].sort(()=>Math.random()-0.5).slice(0,5);
+  generosRestantes = generosRestantes.filter(x => x !== g);
+  idx = 0;
+  if(!tiempoInicio) tiempoInicio = Date.now();
+  show("pQuiz");
+  mostrar();
+}
+
+// ===== QUIZ =====
+function mostrar(){
+  if(idx >= preguntas.length){
+    if(generosRestantes.length > 0 && vidas > 0){
+      show("pGeneros");
+      renderGeneros();
+    } else {
+      fin();
+    }
+    return;
+  }
+
+  bloqueado = false;
+  const q = preguntas[idx];
+
+  document.getElementById("topicLabel").textContent = generoActual.toUpperCase();
+  document.getElementById("questionText").textContent = q.p;
+
+  const cont = document.getElementById("answersDiv");
+  cont.innerHTML = "";
+  q.op.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "btn-answer";
+    b.innerHTML = `<span class="letter">${String.fromCharCode(65+i)}</span><span>${o}</span>`;
+    b.onclick = () => responder(i);
+    cont.appendChild(b);
+  });
+
+  renderVidas();
+  document.getElementById("comboDiv").textContent = combo > 1 ? `⚡ COMBO ×${combo}` : "";
+  document.getElementById("progressFill").style.width = (respondidas / TOTAL_PREGUNTAS * 100) + "%";
+  iniciarTimer();
+}
+
+function renderVidas(){
+  let h = "";
+  for(let v=0;v<3;v++) h += v < vidas ? "❤️" : "🖤";
+  document.getElementById("vidasDiv").innerHTML = h;
+}
+
+function iniciarTimer(){
+  clearInterval(timerInterval);
+  let t = 10;
+  const el = document.getElementById("timerDiv");
+  el.classList.remove("urgent");
+  el.textContent = t;
+
+  timerInterval = setInterval(()=>{
+    t--;
+    el.textContent = t;
+    if(t <= 2) el.classList.add("urgent");
+    if(t <= 0){
+      clearInterval(timerInterval);
+      if(!bloqueado) onTimeout();
+    }
+  }, 1000);
+}
+
+function onTimeout(){
+  bloqueado = true;
+  vidas--;
+  combo = 0;
+  respondidas++;
+  showFeedback(false);
+  setTimeout(()=>{
+    idx++;
+    if(vidas <= 0){ fin(); return; }
+    mostrar();
+  }, 700);
+}
+
+function responder(sel){
+  if(bloqueado) return;
+  bloqueado = true;
+  clearInterval(timerInterval);
+
+  const q = preguntas[idx];
+  const correcto = sel === q.c;
+
+  if(correcto){
+    combo++;
+    puntos += 2 + combo;
+  } else {
+    vidas--;
+    combo = 0;
+  }
+  respondidas++;
+  showFeedback(correcto);
+
+  setTimeout(()=>{
+    idx++;
+    if(vidas <= 0){ fin(); return; }
+    mostrar();
+  }, 700);
+}
+
+function showFeedback(ok){
+  const el = document.getElementById(ok ? "feedCorrect" : "feedWrong");
+  document.getElementById(ok ? "sndOk" : "sndBad").play().catch(()=>{});
+  if(!ok){
+    const panel = document.getElementById("pQuiz");
+    panel.classList.add("shake");
+    setTimeout(()=>panel.classList.remove("shake"), 400);
+  }
+  el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"), 650);
+}
+
+// ===== FIN =====
+function fin(){
+  clearInterval(timerInterval);
+  const tiempoTotal = Math.floor((Date.now() - tiempoInicio) / 1000);
+
+  document.getElementById("scoreBig").textContent = puntos;
+  document.getElementById("statPts").textContent = puntos;
+  document.getElementById("statTime").textContent = tiempoTotal + "s";
+
+  let rango = puntos >= 60 ? "👑 ENGLISH MASTER"
+            : puntos >= 40 ? "⚡ LANGUAGE LEGEND"
+            : puntos >= 20 ? "🔥 ENGLISH PRO"
+            : "💀 BEGINNER";
+  document.getElementById("rankBadge").textContent = rango;
+
+  const nombre = document.getElementById("inputNombre").value.trim() || "Anon";
+  rankingData.push({ nombre, puntos, tiempo: tiempoTotal });
+  rankingData.sort((a,b) => b.puntos - a.puntos || a.tiempo - b.tiempo);
+  try { localStorage.setItem("rankingEnglishV2", JSON.stringify(rankingData)); } catch(e){}
+
+  const ul = document.getElementById("rankingList");
+  ul.innerHTML = "";
+  rankingData.slice(0,10).forEach((r,i)=>{
+    ul.innerHTML += `
+      <li>
+        <span class="pos">${i+1}</span>
+        <span class="rname">${r.nombre}</span>
+        <span class="rpts">${r.puntos} pts</span>
+        <span class="rtime">${r.tiempo}s</span>
+      </li>`;
+  });
+
+  show("pFinal");
+}
+</script>
+</body>
+</html>
